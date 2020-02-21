@@ -139,7 +139,7 @@ def networkInteraction():
 - p1 - stringId_B = matched protein id
 - p2 - preferredName_A = common input protein name
 - p3 - preferredName_B = common matched protein name
-- p4 - taxon identifier
+- p4 - experimental score
 ```python
 for line in response.text.strip().split("\n"):
             l = line.strip().split("\t")
