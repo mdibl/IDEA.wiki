@@ -1,15 +1,15 @@
-##Overview: 
+## Overview: 
 A programmatic approach to go beyond p-value and log-foldchange limits on differential gene expression, by using known connections (in the explicit form of the STRING database) as a guided means of going beyond rigid thresholds, using stored biological information to reduce the likelihood of false positives.
 
-##Inputs:
+## Inputs:
 Differential Expression Matrix: Tab-separated file, with informative column headers.  We will work with DESeq2 output, but it is very possible that other programs such as edgeR or limma will also be of interest, so we will want to make the program robust for switching between these.
 Initial threshold variables: (Probably best input as either json or yml).  These are the “harsh thresholds” with which we typically filter a DE expression output.  Typically, this will include at least (1) adjusted p-value (padj in DESeq2 output) and (2) estimated magnitude of change (log2foldchange in DESeq2), but could also include (3) the estimated error on the change estimate (l2fcSE in DESeq2) and (4) average expression level (baseMean in DESeq2).
 Relaxed threshold variables: (also best as json or yml).  These can include any of the variables used in the “initial threshold variables” (though likely not padj), with the addition of also the unadjusted p-value.
 
-##Note 1: 
+## Note 1: 
 We will likely want to come up with a means of defining the nature of the threshold, since it could be a one-sided test (<, >, <=, or >= for example), a two-sided test (x < a || x > b), or a test on a transformed variable (|x| < a, |x| >= b, log(x) > a.
 
-##Note 2: 
+## Note 2: 
 It is also probably worth our time to define some bounds to put on variables or the resulting size of the gene lists that are tested BEFORE any external requests for information are made.  Sanity checks on the data, which can prevent ridiculous behavior.  It’s always better the catch errors or typos early rather than late.
 
 
